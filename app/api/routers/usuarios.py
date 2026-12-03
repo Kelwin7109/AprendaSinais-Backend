@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 from typing import Annotated
 
 import httpx
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
@@ -38,7 +38,14 @@ def cadastrar_usuario(
     dados: UsuarioCreate,
     servico: Annotated[UsuarioServico, Depends(obter_usuario_servico)],
 ) -> UsuarioOut:
-    return servico.cadastrar(dados.nome, dados.email, dados.senha)
+    if dados.papel == "professor":
+        codigo_configurado = obter_configuracao().teacher_signup_code
+        codigo_informado = dados.codigo_convite or ""
+        if not codigo_configurado or not secrets.compare_digest(
+            codigo_informado.encode("utf-8"), codigo_configurado.encode("utf-8")
+        ):
+            raise HTTPException(status_code=403, detail="Código de convite inválido ou não configurado.")
+    return servico.cadastrar(dados.nome, dados.email, dados.senha, papel=dados.papel)
 
 
 @router.post("/login", response_model=SessaoOut, summary="Entrar na conta")

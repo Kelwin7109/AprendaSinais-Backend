@@ -24,12 +24,16 @@ def criar_tabelas() -> None:
     import app.models  # noqa: F401 - registra os modelos no metadata
 
     Base.metadata.create_all(bind=engine)
-    # Add bio to existing databases without deleting their user data.
+    # Add user columns to existing databases without deleting user data.
     with engine.begin() as conexao:
         colunas = {coluna["name"] for coluna in inspect(conexao).get_columns("usuarios")}
         if "bio" not in colunas:
             conexao.execute(
                 text("ALTER TABLE usuarios ADD COLUMN bio VARCHAR(500) NOT NULL DEFAULT ''")
+            )
+        if "papel" not in colunas:
+            conexao.execute(
+                text("ALTER TABLE usuarios ADD COLUMN papel VARCHAR(20) NOT NULL DEFAULT 'aluno'")
             )
 
 

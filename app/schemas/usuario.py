@@ -1,6 +1,7 @@
 """Contratos JSON de usuário e sessão."""
 
 from pydantic import EmailStr, Field, field_validator, model_validator
+from typing import Literal
 
 from app.core.security import LIMITE_BYTES_SENHA
 from app.schemas.base import DataHoraUTC, EsquemaDeEntrada, EsquemaDeSaida
@@ -10,6 +11,8 @@ class UsuarioCreate(EsquemaDeEntrada):
     nome: str = Field(min_length=1, max_length=120)
     email: EmailStr
     senha: str = Field(min_length=8)
+    papel: Literal["aluno", "professor"] = "aluno"
+    codigo_convite: str | None = Field(default=None, max_length=128)
 
     @field_validator("nome")
     @classmethod
@@ -91,6 +94,7 @@ class UsuarioOut(EsquemaDeSaida):
     id: int
     nome: str
     email: EmailStr
+    papel: str
     bio: str
     criado_em: DataHoraUTC
 

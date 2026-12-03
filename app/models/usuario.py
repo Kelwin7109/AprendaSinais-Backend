@@ -15,13 +15,15 @@ class Usuario(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     nome: Mapped[str] = mapped_column(String(120), nullable=False)
     email: Mapped[str] = mapped_column(String(180), unique=True, index=True, nullable=False)
+    papel: Mapped[str] = mapped_column(String(20), nullable=False, default="aluno", server_default="aluno")
     bio: Mapped[str] = mapped_column(String(500), nullable=False, default="")
     _senha_hash: Mapped[str] = mapped_column("senha_hash", String(100), nullable=False)
     criado_em: Mapped[object] = mapped_column(DateTime(timezone=True), default=agora_utc, nullable=False)
 
-    def __init__(self, *, nome: str, email: str):
+    def __init__(self, *, nome: str, email: str, papel: str = "aluno"):
         self.nome = nome
         self.email = self.normalizar_email(email)
+        self.papel = papel
         self.bio = ""
 
     @staticmethod

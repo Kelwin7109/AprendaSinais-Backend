@@ -19,6 +19,7 @@ class Configuracao:
     jwt_secret: str = ""
     jwt_expira_minutos: int = 60
     frontend_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    teacher_signup_code: str = ""
     resend_api_key: str = ""
     email_from: str = ""
     password_reset_url: str = "http://localhost:5173/redefinir-senha"
@@ -36,6 +37,7 @@ class Configuracao:
             jwt_secret=os.getenv("JWT_SECRET", "").strip(),
             jwt_expira_minutos=minutos,
             frontend_origins=os.getenv("FRONTEND_ORIGINS", cls.frontend_origins).strip(),
+            teacher_signup_code=os.getenv("TEACHER_SIGNUP_CODE", "").strip(),
             resend_api_key=os.getenv("RESEND_API_KEY", "").strip(),
             email_from=os.getenv("EMAIL_FROM", "").strip(),
             password_reset_url=os.getenv(

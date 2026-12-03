@@ -20,10 +20,10 @@ class UsuarioServico:
         self._hasher = hasher
         self._tokens = tokens
 
-    def cadastrar(self, nome: str, email: str, senha: str) -> Usuario:
+    def cadastrar(self, nome: str, email: str, senha: str, *, papel: str = "aluno") -> Usuario:
         if self._repositorio.buscar_por_email(email):
             raise EmailJaCadastrado()
-        usuario = Usuario(nome=nome, email=email)
+        usuario = Usuario(nome=nome, email=email, papel=papel)
         usuario.definir_senha(senha, self._hasher)
         return self._repositorio.salvar(usuario)
 

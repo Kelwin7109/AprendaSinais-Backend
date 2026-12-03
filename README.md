@@ -1,7 +1,6 @@
 # Backend AprendaSinais
 
-API em FastAPI, organizada seguindo os manuais: configuração, domínio, repositórios,
-serviços, schemas e rotas. Inclui cadastro, login com JWT e consulta protegida do perfil.
+API FastAPI com cadastro de alunos e professores por código de convite, autenticação JWT e perfil protegido.
 
 ## Rodar localmente
 
@@ -12,10 +11,7 @@ serviços, schemas e rotas. Inclui cadastro, login com JWT e consulta protegida 
 5. Inicie: `uvicorn app.main:app --reload --port 8001`.
 6. Abra `http://localhost:8001/docs`.
 
-O SQLite é criado automaticamente na primeira inicialização. A API aceita os campos
-`nome`, `email` e `senha` no cadastro. Ela não inicia sessão automaticamente após o
-cadastro; faça login em `POST /usuarios/login`. O token é Bearer e dura o tempo definido
-em `JWT_EXPIRA_MINUTOS`.
+O SQLite é criado automaticamente na primeira inicialização. O cadastro aceita `nome`, `email` e `senha`; `papel` é opcional e assume `aluno`. Para criar um professor, envie `papel: "professor"` e `codigoConvite` igual ao segredo `TEACHER_SIGNUP_CODE` configurado no ambiente do backend. Sem o código correto, a API recusa o cadastro. O token é Bearer e dura o tempo definido em `JWT_EXPIRA_MINUTOS`.
 
 ## Rotas
 
