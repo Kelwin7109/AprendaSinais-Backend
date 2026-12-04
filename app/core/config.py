@@ -8,6 +8,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+ORIGENS_FRONTEND_PUBLICADAS = (
+    "https://aprenda-sinais.vercel.app",
+    "https://aprenda-sinais-ch4b.vercel.app",
+)
+
 
 class ConfiguracaoInvalida(RuntimeError):
     """Configuração necessária ausente ou inválida."""
@@ -63,7 +68,10 @@ class Configuracao:
 
     @property
     def origens_frontend(self) -> list[str]:
-        return [origem.strip() for origem in self.frontend_origins.split(",") if origem.strip()]
+        configuradas = [
+            origem.strip() for origem in self.frontend_origins.split(",") if origem.strip()
+        ]
+        return list(dict.fromkeys([*configuradas, *ORIGENS_FRONTEND_PUBLICADAS]))
 
 
 @lru_cache
