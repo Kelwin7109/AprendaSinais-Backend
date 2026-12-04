@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError
 
-from app.api.routers import atividades, usuarios
+from app.api.routers import atividades, aulas, usuarios
 from app.core.config import obter_configuracao
 from app.core.exceptions import (
     EmailJaCadastrado,
@@ -106,3 +106,4 @@ def inicio() -> dict[str, str]:
 
 app.include_router(usuarios.router)
 app.include_router(atividades.router)
+app.include_router(aulas.router)

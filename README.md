@@ -21,5 +21,10 @@ O SQLite é criado automaticamente na primeira inicialização. O cadastro aceit
 - `GET /usuarios/me`: retorna o perfil do token (401 sem token válido).
 - `POST /usuarios/me/foto`: atualiza a foto do usuário autenticado. Recebe uma imagem PNG, JPG ou WebP em `imagemBase64`, limitada a 5 MB.
 - `GET /usuarios/{usuarioId}/foto`: entrega a foto de perfil para exibição no navegador.
+- `GET /aulas`: lista as próximas aulas ativas para alunos autenticados.
+- `GET /aulas?incluirInativas=true`: lista as aulas do professor autenticado, inclusive canceladas e passadas.
+- `POST /aulas` e `PATCH /aulas/{aulaId}`: professores agendam, editam e cancelam aulas. O link deve ser do Google Meet.
+- `POST/DELETE /aulas/{aulaId}/inscricoes`: alunos se inscrevem ou cancelam a inscrição; o link do Meet só é retornado a alunos inscritos.
+- `GET /aulas/{aulaId}/inscricoes` e `PATCH /aulas/{aulaId}/inscricoes/{alunoId}`: o professor responsável consulta inscritos e registra presença.
 
 As respostas de erro usam `{ "error": { "code", "message", "details" } }`.
