@@ -19,5 +19,7 @@ O SQLite é criado automaticamente na primeira inicialização. O cadastro aceit
 - `POST /usuarios`: cria conta (201).
 - `POST /usuarios/login`: autentica e retorna `accessToken` (200).
 - `GET /usuarios/me`: retorna o perfil do token (401 sem token válido).
+- `POST /usuarios/me/foto`: atualiza a foto do usuário autenticado. Recebe uma imagem PNG, JPG ou WebP em `imagemBase64`, limitada a 5 MB.
+- `GET /usuarios/{usuarioId}/foto`: entrega a foto de perfil para exibição no navegador.
 
 As respostas de erro usam `{ "error": { "code", "message", "details" } }`.

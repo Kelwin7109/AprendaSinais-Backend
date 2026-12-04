@@ -37,6 +37,10 @@ class UsuarioLogin(EsquemaDeEntrada):
     senha: str
 
 
+class FotoPerfilIn(EsquemaDeEntrada):
+    imagem_base64: str = Field(min_length=30, max_length=7_000_000)
+
+
 class RecuperarSenhaIn(EsquemaDeEntrada):
     email: EmailStr
 
@@ -97,6 +101,7 @@ class UsuarioOut(EsquemaDeSaida):
     papel: str
     bio: str
     criado_em: DataHoraUTC
+    foto_url: str | None = None
 
 
 class SessaoOut(EsquemaDeSaida):
